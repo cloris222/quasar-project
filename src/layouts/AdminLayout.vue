@@ -80,7 +80,7 @@
         <q-img class="absolute-top" src="https://cdn.quasar.dev/img/material.png" style="height: 150px">
           <div class="absolute-bottom bg-transparent">
             <q-avatar size="56px" class="q-mb-sm">
-              <img :src="avatar">
+              <img :src="user.avatar">
             </q-avatar>
             <div class="text-weight-bold">
               Admin
@@ -109,7 +109,7 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 const user = useUserStore()
-const { logout, avatar } = user
+const { logout } = user
 
 const leftDrawerOpen = ref(false)
 const toggleLeftDrawer = () => {

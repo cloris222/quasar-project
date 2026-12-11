@@ -371,6 +371,7 @@ import { useUserStore } from '@/stores/users'
 import validator from 'validator'
 
 import { useQuasar } from 'quasar'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 const $q = useQuasar()
 
@@ -465,7 +466,7 @@ const onEditBtnClick = async () => {
       position: 'top',
       message: '修改成功',
       color: 'secondary',
-      avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+      avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
     })
   } catch (error) {
     console.log(error)
@@ -555,7 +556,7 @@ const onSubmit = async () => {
       position: 'top',
       message: form.message,
       color: 'secondary',
-      avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+      avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
     })
     router.push('/user/orders')
   } catch (error) {

@@ -113,6 +113,7 @@ import { apiAuth } from '@/boot/axios.js'
 import validator from 'validator'
 import { reactive } from 'vue'
 import { useQuasar } from 'quasar'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 const user = useUserStore()
 const $q = useQuasar()
@@ -154,7 +155,7 @@ const onSubmit = async () => {
       position: 'top',
       message: '編輯成功',
       color: 'secondary',
-      avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+      avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
     })
   } catch (error) {
     console.log(error)

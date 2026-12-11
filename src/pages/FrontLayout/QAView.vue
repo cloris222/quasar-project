@@ -55,7 +55,7 @@
                 <div class="question">
                   <div class="question_avatar">
                     <q-avatar>
-                      <img src="https://source.boringavatars.com/beam/120/Maria%20Mitchell?colors=264653,2a9d8f,e9c46a,f4a261,e76f51">
+                      <img :src="getAvatarUrl('Maria Mitchell', AVATAR_PALETTES.guest)">
                     </q-avatar>
                   </div>
                   <div class="question_text">
@@ -73,7 +73,7 @@
                   </div>
                   <div class="answer_avatar">
                     <q-avatar>
-                      <img :src="`https://source.boringavatars.com/beam/256/${account.value}?colors=ffabab,ffdaab,ddffab,abe4ff,d9abff`">
+                      <img :src="user.avatar">
                     </q-avatar>
                   </div>
                 </div>
@@ -84,7 +84,7 @@
                 <div class="question">
                   <div class="question_avatar">
                     <q-avatar>
-                      <img src="https://source.boringavatars.com/beam/120/Amanda%20Mitchell?colors=264653,2a9d8f,e9c46a,f4a261,e76f51">
+                      <img :src="getAvatarUrl('Amanda Mitchell', AVATAR_PALETTES.guest)">
                     </q-avatar>
                   </div>
                   <div class="question_text">
@@ -101,7 +101,7 @@
                   </div>
                   <div class="answer_avatar">
                     <q-avatar>
-                      <img :src="`https://source.boringavatars.com/beam/256/${account.value}?colors=ffabab,ffdaab,ddffab,abe4ff,d9abff`">
+                      <img :src="user.avatar">
                     </q-avatar>
                   </div>
                 </div>
@@ -112,7 +112,7 @@
                 <div class="question">
                   <div class="question_avatar">
                     <q-avatar>
-                      <img src="https://source.boringavatars.com/beam/120/abc%20Mitchell?colors=264653,2a9d8f,e9c46a,f4a261,e76f51">
+                      <img :src="getAvatarUrl('abc Mitchell', AVATAR_PALETTES.guest)">
                     </q-avatar>
                   </div>
                   <div class="question_text">
@@ -129,7 +129,7 @@
                   </div>
                   <div class="answer_avatar">
                     <q-avatar>
-                      <img :src="`https://source.boringavatars.com/beam/256/${account.value}?colors=ffabab,ffdaab,ddffab,abe4ff,d9abff`">
+                      <img :src="user.avatar">
                     </q-avatar>
                   </div>
                 </div>
@@ -140,7 +140,7 @@
                 <div class="question">
                   <div class="question_avatar">
                     <q-avatar>
-                      <img src="https://source.boringavatars.com/beam/120/edf%20Mitchell?colors=264653,2a9d8f,e9c46a,f4a261,e76f51">
+                      <img :src="getAvatarUrl('edf Mitchell', AVATAR_PALETTES.guest)">
                     </q-avatar>
                   </div>
                   <div class="question_text">
@@ -157,7 +157,7 @@
                   </div>
                   <div class="answer_avatar">
                     <q-avatar>
-                      <img :src="`https://source.boringavatars.com/beam/256/${account.value}?colors=ffabab,ffdaab,ddffab,abe4ff,d9abff`">
+                      <img :src="user.avatar">
                     </q-avatar>
                   </div>
                 </div>
@@ -168,7 +168,7 @@
                 <div class="question">
                   <div class="question_avatar">
                     <q-avatar>
-                      <img src="https://source.boringavatars.com/beam/120/happy%20Mitchell?colors=264653,2a9d8f,e9c46a,f4a261,e76f51">
+                      <img :src="getAvatarUrl('happy Mitchell', AVATAR_PALETTES.guest)">
                     </q-avatar>
                   </div>
                   <div class="question_text">
@@ -185,7 +185,7 @@
                   </div>
                   <div class="answer_avatar">
                     <q-avatar>
-                      <img :src="`https://source.boringavatars.com/beam/256/${account.value}?colors=ffabab,ffdaab,ddffab,abe4ff,d9abff`">
+                      <img :src="user.avatar">
                     </q-avatar>
                   </div>
                 </div>
@@ -249,9 +249,9 @@ import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import { onMounted, onUnmounted } from 'vue'
 import { useUserStore } from 'src/stores/users'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 const user = useUserStore()
-const { account } = user
 
 gsap.registerPlugin(ScrollTrigger)
 

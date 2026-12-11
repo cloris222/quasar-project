@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { Notify } from 'quasar'
 import { ref, computed } from 'vue'
 import { api, apiAuth } from '../boot/axios.js'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 export const useUserStore = defineStore('user', () => {
   const token = ref('')
@@ -22,7 +23,7 @@ export const useUserStore = defineStore('user', () => {
   })
 
   const avatar = computed(() => {
-    return `https://source.boringavatars.com/beam/256/${account.value}?colors=ffabab,ffdaab,ddffab,abe4ff,d9abff`
+    return getAvatarUrl(account.value)
   })
 
   async function login (form) {
@@ -57,7 +58,7 @@ export const useUserStore = defineStore('user', () => {
         position: 'top',
         message: '登出成功',
         color: 'secondary',
-        avatar: `https://source.boringavatars.com/beam/256/${account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(account.value, AVATAR_PALETTES.notify)
 
       })
       this.router.push('/')
@@ -93,7 +94,7 @@ export const useUserStore = defineStore('user', () => {
         position: 'top',
         message: '請先登入',
         color: 'negative',
-        avatar: `https://source.boringavatars.com/beam/256/${account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(account.value, AVATAR_PALETTES.notify)
 
       })
       this.router.push('/login')
@@ -106,7 +107,7 @@ export const useUserStore = defineStore('user', () => {
         position: 'top',
         message,
         color: 'secondary',
-        avatar: `https://source.boringavatars.com/beam/256/${account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(account.value, AVATAR_PALETTES.notify)
       })
     } catch (error) {
       console.log(error)
@@ -114,7 +115,7 @@ export const useUserStore = defineStore('user', () => {
         position: 'top',
         message: error?.response?.data?.message || '發生錯誤',
         color: 'negative',
-        avatar: `https://source.boringavatars.com/beam/256/${account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(account.value, AVATAR_PALETTES.notify)
       })
     }
   }
@@ -127,14 +128,14 @@ export const useUserStore = defineStore('user', () => {
         position: 'top',
         message: '結帳成功',
         color: 'secondary',
-        avatar: `https://source.boringavatars.com/beam/256/${account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(account.value, AVATAR_PALETTES.notify)
       })
     } catch (error) {
       Notify.create({
         position: 'top',
         message: error?.response?.data?.message || '發生錯誤',
         color: 'negative',
-        avatar: `https://source.boringavatars.com/beam/256/${account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(account.value, AVATAR_PALETTES.notify)
       })
     }
   }

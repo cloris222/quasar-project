@@ -182,6 +182,7 @@ import { ref, reactive } from 'vue'
 import { apiAuth } from '@/boot/axios.js'
 import { useQuasar } from 'quasar'
 import { useUserStore } from 'src/stores/users'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 const $q = useQuasar()
 const user = useUserStore()
@@ -299,7 +300,7 @@ const onSubmit = async () => {
         position: 'top',
         message: '新增成功',
         color: 'secondary',
-        avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
       })
     } else {
       const { data } = await apiAuth.patch('/boardGameList/' + form._id, fd)
@@ -308,7 +309,7 @@ const onSubmit = async () => {
         position: 'top',
         message: '編輯成功',
         color: 'secondary',
-        avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
       })
     }
     form.dialog = false
@@ -317,7 +318,7 @@ const onSubmit = async () => {
       position: 'top',
       message: '操作失敗',
       color: 'negative',
-      avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+      avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
     })
   }
 

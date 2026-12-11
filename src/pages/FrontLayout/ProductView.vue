@@ -155,6 +155,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ref, reactive } from 'vue'
 import { useQuasar } from 'quasar'
 import { useUserStore } from 'src/stores/users'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -235,7 +236,7 @@ const product = reactive({
       position: 'top',
       message: '取得商品失敗',
       color: 'negative',
-      avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+      avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
     })
     // 回上一頁
     router.go(-1)

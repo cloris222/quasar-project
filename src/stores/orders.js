@@ -3,6 +3,7 @@ import { reactive } from 'vue'
 import { Notify } from 'quasar'
 import { apiAuth } from '@/boot/axios.js'
 import { useUserStore } from '@/stores/users.js'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 export const useOrdersStore = defineStore('orders', () => {
   const ordersData = reactive([])
@@ -14,7 +15,7 @@ export const useOrdersStore = defineStore('orders', () => {
         position: 'top',
         message: '請先登入',
         color: 'negative',
-        avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
 
       })
       this.router.push('/login')
@@ -38,7 +39,7 @@ export const useOrdersStore = defineStore('orders', () => {
           position: 'top',
           message: form.message,
           color: 'secondary',
-          avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+          avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
         })
       }
     } catch (error) {

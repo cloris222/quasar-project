@@ -130,6 +130,7 @@ import { api } from '../../boot/axios.js'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { useUserStore } from '../../stores/users.js'
+import { getAvatarUrl, AVATAR_PALETTES } from '@/utils/avatar.js'
 
 const tab = ref('register')
 const $q = useQuasar()
@@ -177,7 +178,7 @@ async function registerValidate () {
       position: 'top',
       message: '註冊成功',
       color: 'secondary',
-      avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+      avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
     })
     router.push('/')
   } catch (error) {
@@ -214,7 +215,7 @@ async function loginValidate () {
         position: 'top',
         message: `歡迎回來，${notifyName.value}`,
         color: 'secondary',
-        avatar: `https://source.boringavatars.com/beam/256/${user.account.value}?colors=#ffad08,#edd75a,#73b06f,#0c8f8f,#405059`
+        avatar: getAvatarUrl(user.account, AVATAR_PALETTES.notify)
       })
       router.push('/')
     }
