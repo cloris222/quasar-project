@@ -50,146 +50,37 @@
             }"
           >
             <div class="row">
-              <!-- question -->
-              <div class="col-12 q1">
-                <div class="question">
-                  <div class="question_avatar">
-                    <q-avatar>
-                      <img :src="getAvatarUrl('Maria Mitchell', AVATAR_PALETTES.guest)">
-                    </q-avatar>
-                  </div>
-                  <div class="question_text">
-                    店內可以租桌遊嗎？
-                  </div>
-                </div>
-              </div>
-              <!-- answer -->
-              <div class="col-12 a1">
-                <div class="answer">
-                  <div class="answer_text">
-                    目前沒有提供出租。
-                    <br>
-                    疫情期間建議買新遊戲回家比較安心喔。
-                  </div>
-                  <div class="answer_avatar">
-                    <q-avatar>
-                      <img :src="user.avatar">
-                    </q-avatar>
+              <template v-for="(faq, i) in faqs" :key="faq.question">
+                <!-- question -->
+                <div :class="['col-12', `q${i + 1}`]">
+                  <div class="question">
+                    <div class="question_avatar">
+                      <q-avatar>
+                        <img :src="getAvatarUrl(faq.asker, AVATAR_PALETTES.guest)">
+                      </q-avatar>
+                    </div>
+                    <div class="question_text">
+                      {{ faq.question }}
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- question -->
-              <div class="col-12 q2">
-                <div class="question">
-                  <div class="question_avatar">
-                    <q-avatar>
-                      <img :src="getAvatarUrl('Amanda Mitchell', AVATAR_PALETTES.guest)">
-                    </q-avatar>
-                  </div>
-                  <div class="question_text">
-                    可以帶生日蛋糕去慶生嗎？
-                  </div>
-                </div>
-              </div>
-              <!-- answer -->
-              <div class="col-12 a2">
-                <div class="answer">
-                  <div class="answer_text">
-                    可以帶蛋糕喔，跟外食一樣垃圾幫忙帶走或酌收$200處理費。
-                    有冷藏冰箱可以借冰在冰箱。
-                  </div>
-                  <div class="answer_avatar">
-                    <q-avatar>
-                      <img :src="user.avatar">
-                    </q-avatar>
+                <!-- answer -->
+                <div :class="['col-12', `a${i + 1}`]">
+                  <div class="answer">
+                    <div class="answer_text">
+                      <template v-for="(line, j) in faq.answer" :key="j">
+                        <br v-if="j > 0">
+                        {{ line }}
+                      </template>
+                    </div>
+                    <div class="answer_avatar">
+                      <q-avatar>
+                        <img :src="user.avatar">
+                      </q-avatar>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- question -->
-              <div class="col-12 q3">
-                <div class="question">
-                  <div class="question_avatar">
-                    <q-avatar>
-                      <img :src="getAvatarUrl('abc Mitchell', AVATAR_PALETTES.guest)">
-                    </q-avatar>
-                  </div>
-                  <div class="question_text">
-                    當天想玩但是沒辦法預約怎麼辦？
-                  </div>
-                </div>
-              </div>
-              <!-- answer -->
-              <div class="col-12 a3">
-                <div class="answer">
-                  <div class="answer_text">
-                    網路預約只提供隔天到60天內的預約，
-                    當天要來玩的話可以直接撥店內電話詢問位子喔。
-                  </div>
-                  <div class="answer_avatar">
-                    <q-avatar>
-                      <img :src="user.avatar">
-                    </q-avatar>
-                  </div>
-                </div>
-              </div>
-
-              <!-- question -->
-              <div class="col-12 q4">
-                <div class="question">
-                  <div class="question_avatar">
-                    <q-avatar>
-                      <img :src="getAvatarUrl('edf Mitchell', AVATAR_PALETTES.guest)">
-                    </q-avatar>
-                  </div>
-                  <div class="question_text">
-                    可以純去店內喝飲料或精釀啤酒跟朋友聊天嗎？
-                  </div>
-                </div>
-              </div>
-              <!-- answer -->
-              <div class="col-12 a4">
-                <div class="answer">
-                  <div class="answer_text">
-                    不論是要開會、打SWITCH或是喝酒聊天都很適合喔。
-                    桌下吧隨時歡迎您的到來！
-                  </div>
-                  <div class="answer_avatar">
-                    <q-avatar>
-                      <img :src="user.avatar">
-                    </q-avatar>
-                  </div>
-                </div>
-              </div>
-
-              <!-- question -->
-              <div class="col-12 q5">
-                <div class="question">
-                  <div class="question_avatar">
-                    <q-avatar>
-                      <img :src="getAvatarUrl('happy Mitchell', AVATAR_PALETTES.guest)">
-                    </q-avatar>
-                  </div>
-                  <div class="question_text">
-                    我該如何修改或取消我的預約？
-                  </div>
-                </div>
-              </div>
-              <!-- answer -->
-              <div class="col-12 a5">
-                <div class="answer">
-                  <div class="answer_text">
-                    如果有修改或取消預約的需求，請直接撥電話至店裡諮詢喔。
-                    電話：02-23941157
-                  </div>
-                  <div class="answer_avatar">
-                    <q-avatar>
-                      <img :src="user.avatar">
-                    </q-avatar>
-                  </div>
-                </div>
-              </div>
+              </template>
             </div>
           </div>
         </template>
@@ -255,74 +146,59 @@ const user = useUserStore()
 
 gsap.registerPlugin(ScrollTrigger)
 
+const faqs = [
+  {
+    asker: 'Maria Mitchell',
+    question: '店內可以租桌遊嗎？',
+    answer: ['目前沒有提供出租。', '疫情期間建議買新遊戲回家比較安心喔。']
+  },
+  {
+    asker: 'Amanda Mitchell',
+    question: '可以帶生日蛋糕去慶生嗎？',
+    answer: ['可以帶蛋糕喔，跟外食一樣垃圾幫忙帶走或酌收$200處理費。 有冷藏冰箱可以借冰在冰箱。']
+  },
+  {
+    asker: 'abc Mitchell',
+    question: '當天想玩但是沒辦法預約怎麼辦？',
+    answer: ['網路預約只提供隔天到60天內的預約， 當天要來玩的話可以直接撥店內電話詢問位子喔。']
+  },
+  {
+    asker: 'edf Mitchell',
+    question: '可以純去店內喝飲料或精釀啤酒跟朋友聊天嗎？',
+    answer: ['不論是要開會、打SWITCH或是喝酒聊天都很適合喔。 桌下吧隨時歡迎您的到來！']
+  },
+  {
+    asker: 'happy Mitchell',
+    question: '我該如何修改或取消我的預約？',
+    answer: ['如果有修改或取消預約的需求，請直接撥電話至店裡諮詢喔。 電話：02-23941157']
+  }
+]
+
+let animationContext
+
 const QAAnimation = function () {
-  const tl2 = gsap.timeline({
-    scrollTrigger: {
-      trigger: '#QAView',
-      start: 'top 0%',
-      end: 'bottom 100%',
-      toggleActions: 'play reverse play reverse',
-      scrub: 3
-      // markers: true
-    },
-    defaults: {
-      duration: 1,
-      ease: 'back'
-    }
-  })
-  tl2
-    .from('.q1', {
-      y: 100,
-      opacity: 0
+  for (let i = 1; i <= faqs.length; i++) {
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: `.q${i}`,
+        start: 'top 85%',
+        once: true
+      },
+      defaults: {
+        duration: 1,
+        ease: 'back'
+      }
     })
-    .from('.a1', {
-      y: 100,
-      opacity: 0
-    }, '>0.5')
-    .from('.q2', {
-      y: 100,
-      opacity: 0
-    }, '>2')
-    .from('.a2', {
-      y: 100,
-      opacity: 0
-    }, '>0.5')
-    .from('.q3', {
-      y: 100,
-      opacity: 0
-    }, '>2')
-    .from('.a3', {
-      y: 100,
-      opacity: 0
-    }, '>0.5')
-    .from('.q4', {
-      y: 100,
-      opacity: 0
-    }, '>2')
-    .from('.a4', {
-      y: 100,
-      opacity: 0
-    }, '>0.5')
-    .from('.q5', {
-      y: 100,
-      opacity: 0
-    }, '>2')
-    .from('.a5', {
-      y: 100,
-      opacity: 0
-    }, '>0.5')
+      .from(`.q${i}`, { y: 100, opacity: 0 })
+      .from(`.a${i}`, { y: 100, opacity: 0 }, '-=0.5')
+  }
 }
 
 onMounted(() => {
-  QAAnimation()
+  animationContext = gsap.context(QAAnimation)
 })
 
-const triggers = ScrollTrigger.getAll()
-
 onUnmounted(() => {
-  triggers.forEach((trigger) => {
-    // 把 ScrollTrigger 綁定的動畫消除
-    trigger.kill()
-  })
+  animationContext?.revert()
 })
 </script>
